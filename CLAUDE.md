@@ -21,6 +21,10 @@ Work follows **Spec Driven Design** using the `/spec` and `/spec-impl` skills fr
 
 - **Next.js 16.5 / React 19.3, App Router** (`app/`). The APIs differ from older Next.js: read the matching guide in `node_modules/next/dist/docs/` (`app/`, `architecture/`, `index.md`, `llms.txt`) before writing Next-specific code.
 - `next.config.ts` enables `cacheComponents` and `partialPrefetching`. With Cache Components, dynamic data access must sit inside `<Suspense>` or be cached with `"use cache"`; check the docs before fetching data in server components.
-- **Tailwind CSS v4** is wired through the `@tailwindcss/turbopack` loader in `next.config.ts` (`turbopack.rules` for `*.css`), not PostCSS: there is no `postcss.config` or `tailwind.config`. Theme tokens live in `app/globals.css` under `@theme inline` (CSS variables `--background`/`--foreground`, Geist fonts from `next/font` in `app/layout.tsx`).
+- **Tailwind CSS v4** is wired through the `@tailwindcss/turbopack` loader in `next.config.ts` (`turbopack.rules` for `*.css`), not PostCSS: there is no `postcss.config` or `tailwind.config`. Theme tokens live in `app/globals.css` under `@theme inline` (ported from `references/templates/styles.css`; Press Start 2P, JetBrains Mono and Courier Prime from `next/font` in `app/layout.tsx`). Tailwind preflight is intentionally not imported, because the template relies on browser defaults.
 - Route props use Next's global generated types (e.g. `LayoutProps<"/">`, `PageProps<...>`), produced in `.next/types` by dev/build.
 - Path alias `@/*` maps to the repo root.
+
+## Skills
+
+Usa siempre /frontend-design para diseñar la interfaz de usuario.
